@@ -67,10 +67,18 @@ cuda        # Implementation for GPU architectures based on CUDA.
 kokkos      # Portable implementation based on Kokkos.  
 ```
 Future versions of the miniapp (not yet available) include a distributed implementation based on Scalapack and a distributed implementation based on MPI+OpenMP, similar in spirit to mpi3_shm, but using OpenMP for intranode concurrency.
+
 ## Base miniAFQMC implementation details
 
-### Sparse representation
+Alfredo, describe multi_array and your wrapper for blas/lapack, e.g. general syntax (product(A,B,C) ==> C = A*B), ma::T, etc. Current limitations, etc. 
+Not too much detail, just enough for people to understand what is going on.
+Also, no need for a lengthy description of multi_array, send people to the appropriate documentation.
+Describe the goal of the library at high level and why we use it here, e.g. easy access to matrix views, etc.
 
-### 
+### Dense Matrix: Boost multi_array
+
+### Sparse Matrix representation/operations
+
+
 
 
