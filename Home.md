@@ -1,15 +1,17 @@
-#Welcome to the miniAFQMC wiki!
+# Welcome to the miniAFQMC wiki!
 
 ## How-To Guides
 ### Prerequisites
 * CMake
 * C/C++ compilers with C++11 support
-* BLAS/LAPACK, numerical library, use platform-optimized libraries
-### Build miniQMC
+* BLAS/LAPACK, numerical library, use platform-optimied for optimal performance.
+* Boost
+* HDF5
+### Build miniAFQMC
 ```
 cd build
 cmake -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx ..
-make -j 8
+make 
 ```
 CMake provides a
  number of optional variables that can be set to control the build and
@@ -38,15 +40,6 @@ CMAKE_CXX_FLAGS     Set the C++ flags.  Note: to prevent default debug/release f
                     from being used, set the CMAKE_BUILD_TYPE=None
                     Also supported: CMAKE_CXX_FLAGS_DEBUG, CMAKE_CXX_FLAGS_RELEASE,
                                     CMAKE_CXX_FLAGS_RELWITHDEBINFO
-```
- * Key QMC build options
- 
-```
-QMC_COMPLEX         Build the complex (general twist/k-point) version (1:yes, 0:no)
-QMC_MIXED_PRECISION Build the mixed precision (mixing double/float) version (1:yes, 0:no). 
-                    Use float and double for base and full precision.
-```
-
 ### Check builds
 Executables are created in ./bin folder.
 There are a few of them
