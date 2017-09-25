@@ -46,89 +46,31 @@ The main executable is created in ./bin folder.
 ```
 miniafqmc              # runs a fake AFQMC and report the time spent in each component.
 ```
-The miniafqmc executable requires a hdf5 file named afqmc.h5. 
-accepts several options
-If more controls is needed, query by -h option to print out available options.
-
+The miniafqmc executable requires a hdf5 input file and accepts various command line options. The input file, whose default name is afqmc.h5, contains various data structures associated with the calculation including trial wave-functions, hamiltonian matrix elements, problem dimensions (# electrons, # orbitals, ...), etc. Due to the complicated process required to generate this input, it is not possible to execute the miniapp without this file. Several sample files are supplied with the miniapp in the _examples_ directory. For additional examples covering different parameter space, contact the QMCPACK developers. Command line options are available to control several parameters in the calculation, e.g. # walkers, # steps, etc, all with reasonable default values. If more controls is needed, query by -h to print out available options.
 ### Benchmark
-This is an example how miniqmc reports. The default setting is a fake DMC run mimicing the NiO 32 atom cell simulation.
+This is an example how miniafqmc reports timings. Notice that average energies are also printed along the calculation. 
 ```
 ================================== 
 Stack timer profile
 Timer                           Inclusive_time  Exclusive_time  Calls   Time_per_call
-Total                              1.6640     0.0131              1       1.663990021
-  Diffusion                        1.0446     0.0158            100       0.010445936
-    Current Gradient               0.0054     0.0036          38400       0.000000140
-      Jastrow                      0.0017     0.0017          38400       0.000000045
-    Distance Tables                0.3296     0.3296          95899       0.000003437
-    New Gradient                   0.6151     0.0069          38395       0.000016021
-      Jastrow                      0.0973     0.0973          38395       0.000002534
-      Single-Particle Orbitals     0.5110     0.5110          38395       0.000013308
-    Update                         0.0785     0.0785          18999       0.000004133
-    Wavefuntion GL                 0.0002     0.0002            100       0.000002389
-  Pseudopotential                  0.6063     0.0098            100       0.006063325
-    Distance Tables                0.2907     0.2907          74484       0.000003902
-    Value                          0.3059     0.0116          74484       0.000004107
-      Jastrow                      0.1221     0.1221          74484       0.000001640
-      Single-Particle Orbitals     0.1722     0.1722          74484       0.000002312
+
 ```
 
+## Basics of Auxiliary-Field Quantum Monte Carlo 
 
-## Basic quantum Monte Carlo and miniQMC
-The basic task of quantum Monte Carlo is to obtain the total energy 
-of a quantum mechanical system composed of mobile electrons and immobile 
-ions.  The system miniQMC is based on is nickel oxide (NiO), in which 
-nickel and oxygen atoms are arranged in a 3D checkerboard pattern (crystal). 
-A fixed number of immobile atoms (e.g. 16 nickel and 16 oxygen) are set 
-inside a box with periodic boundary conditions along with the physically 
-relevant electrons--18 per nickel and 6 per oxygen as 10 and 2 electrons, 
-respectively, are represented abstractly by effective force fields called 
-"pseudopotentials".
+## miniAFQMC versions
 
-Each electron in the system is represented explicitly as a point charge 
-in 3-dimensional space.  If there are N electrons, we can list the 3D 
-positions as ![f1].  The quantum mechanical wavefunction ![f2] describes the 
-probability ![f3] of finding the electrons at any given set of positions:
+```
+master      # Base implementation. Serial execution with no explicit threading support.
+mpi3_shm    # Distributed implementation based on MPI for internode communication and MPI3-Shared Memory for intranode communication. Operations local to a node are distributed among various core groups using an mpi-only framework based on shared-memory.
+cuda        # Implementation for GPU architectures based on CUDA.
+kokkos      # Portable implementation based on Kokkos.  
+```
+Future versions of the miniapp (not yet available) include a distributed implementation based on Scalapack and a distributed implementation based on MPI+OpenMP, similar in spirit to mpi3_shm, but using OpenMP for intranode concurrency.
+## Base miniAFQMC implementation details
 
-![f4]
+### Sparse representation
 
-The QMC simulation process amounts to performing an integral over the 
-electronic coordinates.  The total energy is just the sum of the local 
-energy of each particular set of electronic coordinates weighted by its 
-probability of occurrence:
+### 
 
-![f5]
 
-In Monte Carlo, a sequence of electron positions (![f6]) are sampled randomly with 
-probability ![f3] and the integral is approximated statistically by the sum
-
-![f7]
-
-The computationally costly parts of the simulation are the generation of the 
-sample positions ![f8] and the evaluation of the local energy ![f9].  
-
-The sample positions are generated from each other in sequence in the following way:
-
-![f10]
-
-![f11]
-
-Here, ![f12] is a list of 3N gaussian distributed random numbers, ![f13] is a uniformly 
-distributed random number, and ![f14] is a ratio that depends on the value and the 
-gradient of the wavefunction ![f15].
-
-[f1]: http://chart.apis.google.com/chart?cht=tx&chl=R=[r_1,r_2,\ldots,r_N]
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=\Psi
-[f3]: http://chart.apis.google.com/chart?cht=tx&chl=P
-[f4]: http://chart.apis.google.com/chart?cht=tx&chl=P(R)=|\Psi(R)|^2
-[f5]: http://chart.apis.google.com/chart?cht=tx&chl=E_{tot}=\int~dR|\Psi(R)|^2E_{loc}(R)
-[f6]: http://chart.apis.google.com/chart?cht=tx&chl=R_1,R_2,\ldots,R_M
-[f7]: http://chart.apis.google.com/chart?cht=tx&chl=E_{tot}\approx\frac{1}{M}\sum_{m=1}^ME_{loc}(R_m)
-[f8]: http://chart.apis.google.com/chart?cht=tx&chl=R_m
-[f9]: http://chart.apis.google.com/chart?cht=tx&chl=E_{loc}(R_m)
-[f10]: http://chart.apis.google.com/chart?cht=tx&chl=R_{tmp}=R_m%2B\tau\nabla\log\Psi(R_m)%2B\sqrt{\tau}\eta
-[f11]: http://chart.apis.google.com/chart?cht=tx&chl=R_{m%2B1}=R_{tmp}\quad~if\quad~A(R_{tmp},R_m)>u,\quad~R_{m%2B1}=R_m\quad~otherwise
-[f12]: http://chart.apis.google.com/chart?cht=tx&chl=\eta
-[f13]: http://chart.apis.google.com/chart?cht=tx&chl=u
-[f14]: http://chart.apis.google.com/chart?cht=tx&chl=A(R',R)
-[f15]: http://chart.apis.google.com/chart?cht=tx&chl=A(R',R)=f(\Psi(R'),\Psi(R),\nabla\Psi(R'),\nabla\Psi(R))
