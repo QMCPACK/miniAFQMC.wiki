@@ -5,8 +5,8 @@
 * CMake
 * C/C++ compilers with C++11 support
 * BLAS/LAPACK, numerical library, use platform-optimied for optimal performance.
-* Boost
-* HDF5
+* Boost (http://www.boost.org/), header-only library
+* HDF5 (https://support.hdfgroup.org/HDF5/)
 ### Build miniAFQMC
 ```
 cd build
@@ -40,22 +40,14 @@ CMAKE_CXX_FLAGS     Set the C++ flags.  Note: to prevent default debug/release f
                     from being used, set the CMAKE_BUILD_TYPE=None
                     Also supported: CMAKE_CXX_FLAGS_DEBUG, CMAKE_CXX_FLAGS_RELEASE,
                                     CMAKE_CXX_FLAGS_RELWITHDEBINFO
-### Check builds
-Executables are created in ./bin folder.
-There are a few of them
 ```
-check_distancetables # checks distance table computation including
-                     # e-e and e-I distances and displacements
-check_wfc            # checks wave function components including
-                     # determinant and Jastrow factors.
-check_spo            # checks single particle orbitals including 3D-cubic splines.
-miniqmc              # runs a fake DMC and report the time spent in each component.
+### Executable
+The main executable is created in ./bin folder.
 ```
-It is recommended to run all the check_XXX routines.
-They report either "All checking pass!" or a failure message indicating where the failure is.
-
-### Run executables
-all the executables can run without any arguments and input files, namely default setting.
+miniafqmc              # runs a fake AFQMC and report the time spent in each component.
+```
+The miniafqmc executable requires a hdf5 file named afqmc.h5. 
+accepts several options
 If more controls is needed, query by -h option to print out available options.
 
 ### Benchmark
