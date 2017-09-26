@@ -67,7 +67,7 @@ This is an example of the output produced by miniafqmc executed on _example/N32_
     northo: 10
     verbose: false
     # Chol Vectors: 1031
-    transposed Spvn: false
+    transposed Spvn: true
     Chol. Matrix Sparsity: 0.0912627
     Hamiltonian Sparsity: 0.0585666
 
@@ -93,16 +93,16 @@ This is an example of the output produced by miniafqmc executed on _example/N32_
 
 Stack timer profile
 Timer                   Inclusive_time  Exclusive_time  Calls       Time_per_call
-Total                      5.8093     0.0004              1       5.809262037
-  Bias Potential           3.3000     3.3000            100       0.033000264
-  H-S Potential            0.4671     0.4671            100       0.004671345
-  Local Energy             0.1720     0.1720             10       0.017198038
-  Mixed Density Matrix     0.4718     0.4718            100       0.004717860
-  Orthgonalization         0.0472     0.0472              9       0.005241659
-  Other                    0.0007     0.0007            200       0.000003566
-  Overlap                  0.1385     0.1385            109       0.001270981
-  Propagation              1.1303     1.1303            100       0.011303496
-  Sigma                    0.0812     0.0812            100       0.000811644
+Total                              3.0442     0.0002              1       3.044162035
+  Bias Potential                   0.7084     0.7084            100       0.007084172
+  H-S Potential                    0.5992     0.5992            100       0.005991509
+  Local Energy                     0.1485     0.1485             10       0.014847875
+  Orthgonalization                 0.0452     0.0452              9       0.005027586
+  Other                            0.0004     0.0004            200       0.000001969
+  Overlap                          0.1252     0.1252            109       0.001148493
+  Propagation                      1.0463     1.0463            100       0.010463102
+  Sigma                            0.0806     0.0806            100       0.000805798
+  compact Mixed Density Matrix     0.2902     0.2902            100       0.002901709
 ```
 
 ## Basics of Auxiliary-Field Quantum Monte Carlo 
