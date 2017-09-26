@@ -47,13 +47,62 @@ The main executable is created in ./bin folder.
 miniafqmc              # runs a fake AFQMC and report the time spent in each component.
 ```
 The miniafqmc executable requires a hdf5 input file and accepts various command line options. The input file, whose default name is afqmc.h5, contains various data structures associated with the calculation including trial wave-functions, hamiltonian matrix elements, problem dimensions (# electrons, # orbitals, ...), etc. Due to the complicated process required to generate this input, it is not possible to execute the miniapp without this file. Several sample files are supplied with the miniapp in the _examples_ directory. For additional examples covering different parameter space, contact the QMCPACK developers. Command line options are available to control several parameters in the calculation, e.g. # walkers, # steps, etc, all with reasonable default values. If more controls is needed, query by -h to print out available options.
-### Benchmark
-This is an example how miniafqmc reports timings. Notice that average energies are also printed along the calculation. 
+### Output
+This is an example of the output produced by miniafqmc executed on _example/N32_M64/afqmc.h5_ with default options. The miniapp reports i) basic calculation parameters, ii) the average energy at each step, 3) timing information for the main sections of the calculation. 
 ```
-================================== 
-Stack timer profile
-Timer                           Inclusive_time  Exclusive_time  Calls   Time_per_call
+***********************************************************
+                         Summary                           
+***********************************************************
 
+  AFQMC info: 
+    name: miniAFQMC
+    # of molecular orbitals: 64
+    # of up electrons: 32
+    # of down electrons: 32
+
+  Execution details: 
+    nsteps: 10
+    nsubsteps: 10
+    nwalk: 16
+    northo: 10
+    verbose: false
+    # Chol Vectors: 1031
+    transposed Spvn: false
+    Chol. Matrix Sparsity: 0.0912627
+    Hamiltonian Sparsity: 0.0585666
+
+***********************************************************
+                     Beginning Steps                       
+***********************************************************
+
+# Step   Energy   
+0   24.5761
+1   24.4027
+2   24.3019
+3   24.2015
+4   24.1474
+5   24.1166
+6   24.0866
+7   24.0929
+8   23.9847
+9   23.9405
+
+***********************************************************
+                   Finished Calculation                    
+***********************************************************
+
+Stack timer profile
+Timer                   Inclusive_time  Exclusive_time  Calls       Time_per_call
+Total                      5.8093     0.0004              1       5.809262037
+  Bias Potential           3.3000     3.3000            100       0.033000264
+  H-S Potential            0.4671     0.4671            100       0.004671345
+  Local Energy             0.1720     0.1720             10       0.017198038
+  Mixed Density Matrix     0.4718     0.4718            100       0.004717860
+  Orthgonalization         0.0472     0.0472              9       0.005241659
+  Other                    0.0007     0.0007            200       0.000003566
+  Overlap                  0.1385     0.1385            109       0.001270981
+  Propagation              1.1303     1.1303            100       0.011303496
+  Sigma                    0.0812     0.0812            100       0.000811644
 ```
 
 ## Basics of Auxiliary-Field Quantum Monte Carlo 
