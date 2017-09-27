@@ -177,7 +177,7 @@ Since Kokkos is in some way a generalization of Boost.MultiArray we expect the t
 
 Bidimensional sparse arrays are represented in CRS (Compressed Row Storage) format.
 We utilize a syntax similar to Boost.MulitArray when possible and when it doesn't interfere with performance, in order to have a uniform code. 
-Therefore operations like `product(spA, B, C)` or `product(transposed(spA), B, C)` are dispatched into the appropriated SparseBLAS calls, for example `crsmm` (present in [https://software.intel.com/en-us/mkl-developer-reference-fortran-sparse-matrix-storage-formats-for-sparse-blas-routines](MKL BLAS))
+Therefore operations like `product(spA, B, C)` or `product(transposed(spA), B, C)` are dispatched into the appropriated SparseBLAS calls, for example `crsmm` (present in [MKL BLAS](https://software.intel.com/en-us/mkl-developer-reference-fortran-sparse-matrix-storage-formats-for-sparse-blas-routines))
 
 Sparse matrices are restricted to two dimensions and only certain operations are defined (e.g. only the first argument of `product` can be sparse). 
 Subviews (partial sparse matrices) are very restricted at moment.
