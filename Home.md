@@ -146,12 +146,14 @@ Describe the goal of the library at high level and why we use it here, e.g. easy
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl={\phi_i}
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\Psi=\sum_kw_k\left|W_k\right> 
-[f3]: http://chart.apis.google.com/chart?cht=tx&chl=G(i,j)=\frac{\left<A_{trial}|c^{\dagger}_ic_j|W\right>}{\left<A_{trial}|W\right>}=A_{trial}^*(W^TA_{trial}^*)^{-1}W^T
-[f4]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{i,j}\left<i|j\right>G(i,j)\+\frac{1}{2}\sum_{i,j,k,l}(\left<ij|kl\right>-\left<ij|lk\right>)G(i,k)G(j,l)
-[f5]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{ij}h_1(ij)G(ij)\+\sum_{ik,jl}G(ik)M(ik,jl)G(jl)
-[f6]: http://chart.apis.google.com/chart?cht=tx&chl=M(ik,jl)=<ij|kl>-<ij|lk>
-[f7]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=G_c\tilde{M}G_c
-[f8]: http://chart.apis.google.com/chart?cht=tx&chl=Gc(i,j)=(W^TA_{trial}^*)^{-1}W^T
-[f9]: http://chart.apis.google.com/chart?cht=tx&chl=\tilde{M}(ak,bl)=\sum_{i,j}A_{trial}^*(i,a)A_{trial}^*(j,b)M(ik,jl)
+[f3]: http://chart.apis.google.com/chart?cht=tx&chl=\hat{H}=\sum_{i,j}\left<i|j\right>c^{\dagger}_ic_j%2B\frac{1}{2}\sum_{i,j,k,l}\left<ij|kl\right>c^{\dagger}_ic^{\dagger}_jc_lc_k
+[f4]: http://chart.apis.google.com/chart?cht=tx&chl=|W\right>=\prod_k\alpha_k^{\dagger}\left|0\right>=\prod_k\left(\sum_nW_{n,k}c^{\dagger}_n\right)\left|0\right>
+[f5]: http://chart.apis.google.com/chart?cht=tx&chl=G(i,j)=\frac{\left<A_{trial}|c^{\dagger}_ic_j|W\right>}{\left<A_{trial}|W\right>}=A_{trial}^*(W^TA_{trial}^*)^{-1}W^T
+[f6]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{i,j}\left<i|j\right>G(i,j)%2B\frac{1}{2}\sum_{i,j,k,l}(\left<ij|kl\right>-\left<ij|lk\right>)G(i,k)G(j,l)
+[f7]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{ij}h_1(ij)G(ij)%2B\sum_{ik,jl}G(ik)M(ik,jl)G(jl)
+[f8]: http://chart.apis.google.com/chart?cht=tx&chl=M(ik,jl)=<ij|kl>-<ij|lk>
+[f9]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=G_c\tilde{M}G_c
+[f10]: http://chart.apis.google.com/chart?cht=tx&chl=Gc(i,j)=(W^TA_{trial}^*)^{-1}W^T
+[f11]: http://chart.apis.google.com/chart?cht=tx&chl=\tilde{M}(ak,bl)=\sum_{i,j}A_{trial}^*(i,a)A_{trial}^*(j,b)M(ik,jl)
 
 
