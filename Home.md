@@ -140,8 +140,22 @@ Using the fact that the application of a 1-body propagator on a Slater determina
 
 ![f9],
 
-it is straightforward to implement the imaginary-time propagator of the ensemble of walkers as a random walk in the non-orthogonal space of Slater determinants.
-
+it is straightforward to implement the imaginary-time propagator of the ensemble of walkers as a random walk in the non-orthogonal space of Slater determinants. In order to improve the sampling efficiency of the random walk and facilitate the implementation of phaseless constrains to remove the sign problem, a trial wave-function is typically used for importance sampling and force bias during the simulations. We omit the derivation of these approaches here and refer the reader to the literature for details. The resulting propagation algorithm can described with the pseudo-code below.
+```
+# loop over time steps
+for tstep = 1:Nstep
+  1. Calculate bias potential for all walkers 
+  2. for each walker: wi  
+    2a. Apply (half step) 1 body propagator 
+    2b. Sample random fields 
+    2c. Apply H-S propagator (term with vHS)
+    2d. Apply (half step) 1 body propagator
+  3. Update walker overlaps (and possibly local energies)
+  4. Update walker weights
+  (optional) 5. Measure quantities
+  (optional) 6. Orthogonalize Walker Slater matrix
+  (optional) 7. Reconfigure walker population and redistribute walkers among processors.
+```
 ## miniAFQMC versions
 
 ```
