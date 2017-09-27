@@ -106,8 +106,14 @@ Total                              3.0442     0.0002              1       3.0441
 ```
 
 ## Basics of Auxiliary-Field Quantum Monte Carlo 
-The Auxiliary-Field quantum Monte Carlo (AFQMC) method is an orbital-based quantum Monte Carlo (QMC) method designed for the study of interacting many-body quantum systems. For a complete description of the method and the algorithms, we refer the reader to one of the review articles on subject; for example see Chapter 15 "Auxiliary-Field Quantum Monte Carlo for Correlated Electron Systems" of the online book "Emergent Phenomena in Correlated Matter" (https://www.cond-mat.de/events/correl13/manuscripts/) and references therein. Here we give a very brief description of the main elements of the algorithm, with emphasis on the steps of the imaginary-time propagation process implemented in the miniAFQMC miniapp. 
-The algorithm is defined in terms of a given single particle basis, ![f1].
+The Auxiliary-Field quantum Monte Carlo (AFQMC) method is an orbital-based quantum Monte Carlo (QMC) method designed for the study of interacting quantum many-body systems. For a complete description of the method and the algorithm, we refer the reader to one of the review articles on the subject; for example see Chapter 15 "Auxiliary-Field Quantum Monte Carlo for Correlated Electron Systems" of the online book "Emergent Phenomena in Correlated Matter" (https://www.cond-mat.de/events/correl13/manuscripts/) and references therein. Here we give a very brief description of the main elements of the algorithm, with emphasis on the steps of the imaginary-time propagation process implemented in the miniAFQMC miniapp. This contains most of the computationally intensive parts of a production level AFQMC calculation.
+
+The algorithm is defined in terms of a given single particle basis, {![f1]}. From the point of view of the AFQMC algorithm, the single particle basis is arbitrary with the only requirement being the absence of linear dependencies within the states (the overlap matrix must be full rank). For simplicity, we restrict our implementation to orthogonal single particle basis sets. Examples of typical basis sets are: plane waves, Gaussian-based atom centered expansions (for both finite and periodic systems), PAW, etc. Within the given basis set, the second quantized Hamiltonian becomes:
+![f2],
+where the 1- and 2-electron matrix elements are defined by:
+![f3],
+![f4].
+
 
 ![f2]
 
@@ -183,15 +189,17 @@ Sparse matrices are restricted to two dimensions and only certain operations are
 Subviews (partial sparse matrices) are very restricted at moment.
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl={\phi_i}
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=\Psi=\sum_kw_k\left|W_k\right> 
-[f3]: http://chart.apis.google.com/chart?cht=tx&chl=H=\sum_{i,j}\left<i|j\right>c^{\dagger}_ic_j%2B\frac{1}{2}\sum_{i,j,k,l}\left<ij|kl\right>c^{\dagger}_ic^{\dagger}_jc_lc_k
-[f4]: http://chart.apis.google.com/chart?cht=tx&chl=|W\right>=\prod_k\alpha_k^{\dagger}\left|0\right>=\prod_k\left(\sum_nW_{n,k}c^{\dagger}_n\right)\left|0\right>
-[f5]: http://chart.apis.google.com/chart?cht=tx&chl=G(i,j)=\frac{\left<A_{trial}|c^{\dagger}_ic_j|W\right>}{\left<A_{trial}|W\right>}=A_{trial}^*(W^TA_{trial}^*)^{-1}W^T
-[f6]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{i,j}\left<i|j\right>G(i,j)%2B\frac{1}{2}\sum_{i,j,k,l}(\left<ij|kl\right>-\left<ij|lk\right>)G(i,k)G(j,l)
-[f7]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{ij}h_1(ij)G(ij)%2B\sum_{ik,jl}G(ik)M(ik,jl)G(jl)
-[f8]: http://chart.apis.google.com/chart?cht=tx&chl=M(ik,jl)=<ij|kl>-<ij|lk>
-[f9]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=G_c\tilde{M}G_c
-[f10]: http://chart.apis.google.com/chart?cht=tx&chl=Gc(i,j)=(W^TA_{trial}^*)^{-1}W^T
-[f11]: http://chart.apis.google.com/chart?cht=tx&chl=\tilde{M}(ak,bl)=\sum_{i,j}A_{trial}^*(i,a)A_{trial}^*(j,b)M(ik,jl)
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=H=\sum_{i,j}\left<i|j\right>c^{\dagger}_ic_j%2B\frac{1}{2}\sum_{i,j,k,l}\left<ij|kl\right>c^{\dagger}_ic^{\dagger}_jc_lc_k
+[f3]: http://chart.apis.google.com/chart?cht=tx&chl=\left<i|j\right>=\intdr\phi_i^*(r)\hat{h}_1(r)\phi_j(r)
+[f4]: http://chart.apis.google.com/chart?cht=tx&chl=\left<ij|kl\right>=\intdr_1dr_2\phi_i^*(r_1)\phi_j^*(r_2)\frac{1}{|r_1-r_2|}\phi_k(r_1)\phi_l(r_2)
+[f]: http://chart.apis.google.com/chart?cht=tx&chl=\Psi=\sum_kw_k\left|W_k\right> 
+[f]: http://chart.apis.google.com/chart?cht=tx&chl=|W\right>=\prod_k\alpha_k^{\dagger}\left|0\right>=\prod_k\left(\sum_nW_{n,k}c^{\dagger}_n\right)\left|0\right>
+[f]: http://chart.apis.google.com/chart?cht=tx&chl=G(i,j)=\frac{\left<A_{trial}|c^{\dagger}_ic_j|W\right>}{\left<A_{trial}|W\right>}=A_{trial}^*(W^TA_{trial}^*)^{-1}W^T
+[f]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{i,j}\left<i|j\right>G(i,j)%2B\frac{1}{2}\sum_{i,j,k,l}(\left<ij|kl\right>-\left<ij|lk\right>)G(i,k)G(j,l)
+[f]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{ij}h_1(ij)G(ij)%2B\sum_{ik,jl}G(ik)M(ik,jl)G(jl)
+[f]: http://chart.apis.google.com/chart?cht=tx&chl=M(ik,jl)=<ij|kl>-<ij|lk>
+[f]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=G_c\tilde{M}G_c
+[f]: http://chart.apis.google.com/chart?cht=tx&chl=Gc(i,j)=(W^TA_{trial}^*)^{-1}W^T
+[f]: http://chart.apis.google.com/chart?cht=tx&chl=\tilde{M}(ak,bl)=\sum_{i,j}A_{trial}^*(i,a)A_{trial}^*(j,b)M(ik,jl)
 
 
