@@ -109,25 +109,34 @@ Total                              3.0442     0.0002              1       3.0441
 The Auxiliary-Field quantum Monte Carlo (AFQMC) method is an orbital-based quantum Monte Carlo (QMC) method designed for the study of interacting quantum many-body systems. For a complete description of the method and the algorithm, we refer the reader to one of the review articles on the subject; for example see Chapter 15 "Auxiliary-Field Quantum Monte Carlo for Correlated Electron Systems" of the online book "Emergent Phenomena in Correlated Matter" (https://www.cond-mat.de/events/correl13/manuscripts/) and references therein. Here we give a very brief description of the main elements of the algorithm, with emphasis on the steps of the imaginary-time propagation process implemented in the miniAFQMC miniapp. This contains most of the computationally intensive parts of a production level AFQMC calculation.
 
 The algorithm is defined in terms of a given single particle basis, {![f1]}. From the point of view of the AFQMC algorithm, the single particle basis is arbitrary with the only requirement being the absence of linear dependencies within the states (the overlap matrix must be full rank). For simplicity, we restrict our implementation to orthogonal single particle basis sets. Examples of typical basis sets are: plane waves, Gaussian-based atom centered expansions (for both finite and periodic systems), PAW, etc. Within the given basis set, the second quantized Hamiltonian becomes:
+
 ![f2],
+
 where the 1- and 2-electron matrix elements are defined by:
+
 ![f3],
+
 ![f4].
 
+The quantum state is represented by an ensemble of walkers:
 
-![f2]
+![f5],
 
-![f3]
+where each walker represents a Slater determinant,
 
-![f4]
+![f6],
 
-![f5]
+defined by the Slater matrix of the walker, W. The AFQMC method consists of an imaginary-time propagator
+of the quantum state towards a target eigenstate of the many-body system, typically the ground state.
+The Hubbard-Stratonovich transformation is used to express the propagator of the system (a 2 body operator) as an integral over non-interacting propagators (1 body operator) in a fluctuating external field:
 
-![f6]
+![f7].
 
-![f7]
+Using the fact that the application of a 1-body propagator on a Slater determinant leads to another Slater determinant, 
 
-![f8]
+![f8],
+
+it is straightforward to implement the imaginary-time propagator of the ensemble of walkers as a random walk in the non-orthogonal space of Slater determinants.
 
 ## miniAFQMC versions
 
@@ -190,10 +199,12 @@ Subviews (partial sparse matrices) are very restricted at moment.
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl={\phi_i}
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=H=\sum_{i,j}\left<i|j\right>c^{\dagger}_ic_j%2B\frac{1}{2}\sum_{i,j,k,l}\left<ij|kl\right>c^{\dagger}_ic^{\dagger}_jc_lc_k
-[f3]: http://chart.apis.google.com/chart?cht=tx&chl=\left<i|j\right>=\intdr\phi_i^*(r)\hat{h}_1(r)\phi_j(r)
-[f4]: http://chart.apis.google.com/chart?cht=tx&chl=\left<ij|kl\right>=\intdr_1dr_2\phi_i^*(r_1)\phi_j^*(r_2)\frac{1}{|r_1-r_2|}\phi_k(r_1)\phi_l(r_2)
-[f]: http://chart.apis.google.com/chart?cht=tx&chl=\Psi=\sum_kw_k\left|W_k\right> 
-[f]: http://chart.apis.google.com/chart?cht=tx&chl=|W\right>=\prod_k\alpha_k^{\dagger}\left|0\right>=\prod_k\left(\sum_nW_{n,k}c^{\dagger}_n\right)\left|0\right>
+[f3]: http://chart.apis.google.com/chart?cht=tx&chl=\left<i|j\right>=\int_{}dr%20\phi_i^*(r)%20\hat{h}_1(r)%20\phi_j(r)
+[f4]: http://chart.apis.google.com/chart?cht=tx&chl=\left<ij|kl\right>=\int_{}dr_1dr_2%20\phi_i^*(r_1)\phi_j^*(r_2)%20\frac{1}{|r_1-r_2|}%20\phi_k(r_1)\phi_l(r_2)
+[f5]: http://chart.apis.google.com/chart?cht=tx&chl=|\Psi>=\sum_kw_k\left|W_k\right> 
+[f6]: http://chart.apis.google.com/chart?cht=tx&chl=|W>=\prod_k\alpha_k^{\dagger}\left|0\right>=\prod_k\left(\sum_nW_{n,k}c^{\dagger}_n\right)\left|0\right>
+[f7]: http://chart.apis.google.com/chart?cht=tx&chl=e^{-{\tau}H}
+[f8]: http://chart.apis.google.com/chart?cht=tx&chl=e^{\sum_{ij}U_{i,j}c^{\dagger}_ic_j}|W\right>=|UW\right>
 [f]: http://chart.apis.google.com/chart?cht=tx&chl=G(i,j)=\frac{\left<A_{trial}|c^{\dagger}_ic_j|W\right>}{\left<A_{trial}|W\right>}=A_{trial}^*(W^TA_{trial}^*)^{-1}W^T
 [f]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{i,j}\left<i|j\right>G(i,j)%2B\frac{1}{2}\sum_{i,j,k,l}(\left<ij|kl\right>-\left<ij|lk\right>)G(i,k)G(j,l)
 [f]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{ij}h_1(ij)G(ij)%2B\sum_{ik,jl}G(ik)M(ik,jl)G(jl)
