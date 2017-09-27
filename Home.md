@@ -130,11 +130,15 @@ defined by the Slater matrix of the walker, W. The AFQMC method consists of an i
 of the quantum state towards a target eigenstate of the many-body system, typically the ground state.
 The Hubbard-Stratonovich transformation is used to express the propagator of the system (a 2 body operator) as an integral over non-interacting propagators (1 body operator) in a fluctuating external field:
 
-![f7].
+![f7],
+
+where H1 is the part of the Hamiltonian that contains one-body operators and vHS is a factorization of the 2-electron matrix elements satisfying:
+
+![f8].
 
 Using the fact that the application of a 1-body propagator on a Slater determinant leads to another Slater determinant, 
 
-![f8],
+![f9],
 
 it is straightforward to implement the imaginary-time propagator of the ensemble of walkers as a random walk in the non-orthogonal space of Slater determinants.
 
@@ -203,8 +207,9 @@ Subviews (partial sparse matrices) are very restricted at moment.
 [f4]: http://chart.apis.google.com/chart?cht=tx&chl=\left<ij|kl\right>=\int_{}dr_1dr_2%20\phi_i^*(r_1)\phi_j^*(r_2)%20\frac{1}{|r_1-r_2|}%20\phi_k(r_1)\phi_l(r_2)
 [f5]: http://chart.apis.google.com/chart?cht=tx&chl=|\Psi>=\sum_kw_k\left|W_k\right> 
 [f6]: http://chart.apis.google.com/chart?cht=tx&chl=|W>=\prod_k\alpha_k^{\dagger}\left|0\right>=\prod_k\left(\sum_nW_{n,k}c^{\dagger}_n\right)\left|0\right>
-[f7]: http://chart.apis.google.com/chart?cht=tx&chl=e^{-{\beta}H}=\prod_{i=1}^N\int_{}d{\sigma}e^{-\frac{1}{2}{\sigma}^2}e^{-\frac{\tau}{2}H_1}e^{\sqrt{-{\tau}}{\sigma}{\dot}v_{HS}}e^{-\frac{\tau}{2}H_1}
-[f8]: http://chart.apis.google.com/chart?cht=tx&chl=e^{\sum_{ij}U_{i,j}c^{\dagger}_ic_j}|W>=|UW>
+[f7]: http://chart.apis.google.com/chart?cht=tx&chl=e^{-{\beta}H}=\prod_{i=1}^N\int_{}d{\sigma}e^{-\frac{1}{2}{\sigma}^2}e^{-\frac{\tau}{2}H_1}e^{\sqrt{-{\tau}}{\sigma}{\dot}v^{HS}}e^{-\frac{\tau}{2}H_1}
+[f8]: http://chart.apis.google.com/chart?cht=tx&chl=<ij|kl>=\sum_nv^{HS}_{ik,n}v^{HS*}_{lj,n}.
+[f9]: http://chart.apis.google.com/chart?cht=tx&chl=e^{\sum_{ij}U_{i,j}c^{\dagger}_ic_j}|W>=|UW>
 [f]: http://chart.apis.google.com/chart?cht=tx&chl=G(i,j)=\frac{\left<A_{trial}|c^{\dagger}_ic_j|W\right>}{\left<A_{trial}|W\right>}=A_{trial}^*(W^TA_{trial}^*)^{-1}W^T
 [f]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{i,j}\left<i|j\right>G(i,j)%2B\frac{1}{2}\sum_{i,j,k,l}(\left<ij|kl\right>-\left<ij|lk\right>)G(i,k)G(j,l)
 [f]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{ij}h_1(ij)G(ij)%2B\sum_{ik,jl}G(ik)M(ik,jl)G(jl)
