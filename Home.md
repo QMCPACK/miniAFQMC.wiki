@@ -146,8 +146,8 @@ Describe the goal of the library at high level and why we use it here, e.g. easy
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl={\phi_i}
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\Psi=\sum_kw_k\left|W_k\right> 
-[f3]: http://chart.apis.google.com/chart?cht=tx&chl=G(i,j)=\frac{\left<A_{trial}|c^{\dagger}_ic_j|W\right>}{\left<A_{trial}|W\right>}=conj(A)*(W^T*conj(A))^{(-1)}*W^T
-[f4]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{i,j,k,l}(<ij|kl>-<ij|lk>)G(i,k)G(j,l)=\sum_{ik,jl} G(ik)M(ik,jl)G(jl)=G*M*G
+[f3]: http://chart.apis.google.com/chart?cht=tx&chl=G(i,j)=\frac{\left<A_{trial}|c^{\dagger}_ic_j|W\right>}{\left<A_{trial}|W\right>}=A*\prod(W^T\prodA*)^{(-1)}\prodW^T
+[f4]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{i,j,k,l}(<ij|kl>-<ij|lk>)G(i,k)G(j,l)=\sum_{ik,jl} G(ik)M(ik,jl)G(jl)=G\prodMG
 [f5]: http://chart.apis.google.com/chart?cht=tx&chl=M(ik,jl)=<ij|kl>-<ij|lk>
 [f6]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=G_c*\tilde{M}*G_c
 [f7]: http://chart.apis.google.com/chart?cht=tx&chl=Gc(i,j)=\frac{\left<A_{trial}|c^{\dagger}_ic_j|W\right>}{\left<A_{trial}|W\right>}
