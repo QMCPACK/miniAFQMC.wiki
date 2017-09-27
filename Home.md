@@ -135,14 +135,42 @@ Future versions of the miniapp (not yet available) include a distributed impleme
 
 ## Base miniAFQMC implementation details
 
+Most mathematical objects in AFQMC are expressed as arrays: matrices, vectors of collections of them, either dense or sparse. 
+These objects are represented by contiguous memory or regular subset inside contiguous memory blocks, due to performance requirements in general and to the need of using existing libraries in particular.
+Dimensionality of these arrays ranges from 1 to 4.
+Dense arrays and submatrices in particular need are represented as standard C-order (when possible) strides memory layouts.
+
+### Dense Matrix: Boost multi_array
+
+[Boost.MultiArray](http://www.boost.org/doc/libs/1_65_1/libs/multi_array/doc/user.html) is utilized to abstract away the concept of strided, *dense* arrays or regular subviews of arbitrary dimension.
+At the moment, Boost.MultiArray is used in a non-intrusive mode, by simply representing arrays in memory that is preallocated in a controlled way.
+All dense arrays in contiguous are represented by `boost::(const_)multi_array_ref` are subviews types are generated via the overloads of `::operator[]`.
+The high level code utilizes the indexing interface and leaves the details of memory layout and striding to the library.
+It is only at the lowest level that the `::strides()` and `::data()` interface (which exposes the memory layout) is used in the BLAS and Lapack low level calls.
+The library is utilized across dimensions in a uniform way.
+
+More importantly the library helps define the *concept* of `MultiArray` that is utilized to pass any object that represents a (dense) arrays that is either contiguous in memory or refers to regular layouts inside a contiguous block of memory.
+This concept-based interface helps to abstract away all the code as actual types are forwarded and dispatched to the low level calls.
+Dimensionality mismatchs are catched at compile time.
+This allows for a natural syntax that will work on arrays or subarrays.
+
+Ultimately, `product(A, B, C)`, meaning generically `A*B -> C` is transformed (at compile-time) to a call to `Xgem` or `Xaxpy` depending on the dimensionality of `A` and `B` (plus a compile-time check that `C` has the correct dimensionality).
+Strides information is only extracted before the call to the BLAS or Lapack routine.
+
+The syntax is extended to other cases like `product(transposed(A), B, C)` or `product(transposed(A), transposed(B), C)`, meaning `T(A)*B -> C` and `T(A)*T(B) -> C` respectively.
+In the processes transforming high-level syntax into low-level calls, the utilization of `if` conditional branched is minimized as most of the decisions are taken at compile-time.
+
+Since Boost.MultiArray does runtime bounds check by default it is important to compile in release mode before performance test or at the least `#define BOOST_DISABLE_ASSERTS`.
+
+### Sparse Matrix representation/operations
+
 Alfredo, describe multi_array and your wrapper for blas/lapack, e.g. general syntax (product(A,B,C) ==> C = A*B), ma::T, etc. Current limitations, etc. 
 Not too much detail, just enough for people to understand what is going on.
 Also, no need for a lengthy description of multi_array, send people to the appropriate documentation.
 Describe the goal of the library at high level and why we use it here, e.g. easy access to matrix views, etc.
 
-### Dense Matrix: Boost multi_array
 
-### Sparse Matrix representation/operations
+
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl={\phi_i}
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\Psi=\sum_kw_k\left|W_k\right> 
