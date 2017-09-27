@@ -140,7 +140,7 @@ These objects are represented by contiguous memory or regular subset inside cont
 Dimensionality of these arrays ranges from 1 to 4.
 Dense arrays and submatrices in particular need are represented as standard C-order (when possible) strides memory layouts.
 
-### Dense Matrix: Boost multi_array
+### Dense Arrays, representations and operations
 
 [Boost.MultiArray](http://www.boost.org/doc/libs/1_65_1/libs/multi_array/doc/user.html) is utilized to abstract away the concept of strided, *dense* arrays or regular subviews of arbitrary dimension.
 Elements and submatrix views easily accessible while layout information can be extracted when needed.
@@ -173,7 +173,7 @@ Another current limitation is that once the memory layout is choosen (C-ordering
 The Kokkos version will abstract away these loops. 
 Since Kokkos is in some way a generalization of Boost.MultiArray we expect the transition from MultiArray to be smooth while in the meantime benefiting from the syntax and performance that MultiArray allows.
 
-### Sparse Matrix representation/operations
+### Sparse Matrix, representations and operations
 
 Bidimensional sparse arrays are represented in CRS (Compressed Row Storage) format.
 We utilize a syntax similar to Boost.MulitArray when possible and when it doesn't interfere with performance, in order to have a uniform code. 
