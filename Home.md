@@ -106,6 +106,10 @@ Total                              3.0442     0.0002              1       3.0441
 ```
 
 ## Basics of Auxiliary-Field Quantum Monte Carlo 
+The Auxiliary-Field quantum Monte Carlo (AFQMC) method is an orbital-based quantum Monte Carlo (QMC) method designed for the study of interacting many-body quantum systems. For a complete description of the method and the algorithms, we refer the reader to one of the review articles on subject; for example see Chapter 15 "Auxiliary-Field Quantum Monte Carlo for Correlated Electron Systems" of the online book "Emergent Phenomena in Correlated Matter" (https://www.cond-mat.de/events/correl13/manuscripts/) and references therein. Here we give a very brief description of the main elements of the algorithm, with emphasis on the steps of the imaginary-time propagation process implemented in the miniAFQMC miniapp. 
+The algorithm is defined in terms of a given single particle basis, ![f1].
+
+![f2]
 
 ## miniAFQMC versions
 
@@ -128,6 +132,7 @@ Describe the goal of the library at high level and why we use it here, e.g. easy
 
 ### Sparse Matrix representation/operations
 
-
+[f1]: http://chart.apis.google.com/chart?cht=tx&chl={\psi_i}
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=\Psi = \sum_k w_k \left | \phi_w \right > 
 
 
