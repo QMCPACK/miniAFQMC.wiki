@@ -143,6 +143,8 @@ Dense arrays and submatrices in particular need are represented as standard C-or
 ### Dense Matrix: Boost multi_array
 
 [Boost.MultiArray](http://www.boost.org/doc/libs/1_65_1/libs/multi_array/doc/user.html) is utilized to abstract away the concept of strided, *dense* arrays or regular subviews of arbitrary dimension.
+Elements and submatrix views easily accessible while layout information can be extracted when needed.
+
 At the moment, Boost.MultiArray is used in a non-intrusive mode, by simply representing arrays in memory that is preallocated in a controlled way.
 All dense arrays in contiguous are represented by `boost::(const_)multi_array_ref` are subviews types are generated via the overloads of `::operator[]`.
 The high level code utilizes the indexing interface and leaves the details of memory layout and striding to the library.
@@ -151,6 +153,7 @@ The library is utilized across dimensions in a uniform way.
 
 More importantly the library helps define the *concept* of `MultiArray` that is utilized to pass any object that represents a (dense) arrays that is either contiguous in memory or refers to regular layouts inside a contiguous block of memory.
 This concept-based interface helps to abstract away all the code as actual types are forwarded and dispatched to the low level calls.
+C++ perfect-forwarding is heavy utilized for output array arguements.
 Dimensionality mismatchs are catched at compile time.
 This allows for a natural syntax that will work on arrays or subarrays.
 
@@ -162,15 +165,22 @@ In the processes transforming high-level syntax into low-level calls, the utiliz
 
 Since Boost.MultiArray does runtime bounds check by default it is important to compile in release mode before performance test or at the least `#define BOOST_DISABLE_ASSERTS`.
 
+The `MultiArray` framework allows for general dimensionality and all sorts of (regular) memory layouts.
+However, linear algebra operations are restricted to C-ordering, which the only ordering utilized in base code so far.
+When ordering is incompatible with the BLAS/Lapack call an assert (active in debug mode) is raised (no heroic attempts to rearrange data is attempted).
+
+Another current limitation is that once the memory layout is choosen (C-ordering at the momemt for contigous arrays) the order of loops accessing elements has to be consistent to maintain performance. 
+The Kokkos version will abstract away these loops. 
+Since Kokkos is in some way a generalization of Boost.MultiArray we expect the transition from MultiArray to be smooth while in the meantime benefiting from the syntax and performance that MultiArray allows.
+
 ### Sparse Matrix representation/operations
 
-Alfredo, describe multi_array and your wrapper for blas/lapack, e.g. general syntax (product(A,B,C) ==> C = A*B), ma::T, etc. Current limitations, etc. 
-Not too much detail, just enough for people to understand what is going on.
-Also, no need for a lengthy description of multi_array, send people to the appropriate documentation.
-Describe the goal of the library at high level and why we use it here, e.g. easy access to matrix views, etc.
+Bidimensional sparse arrays are represented in CRS (Compressed Row Storage) format.
+We utilize a syntax similar to Boost.MulitArray when possible and when it doesn't interfere with performance, in order to have a uniform code. 
+Therefore operations like `product(spA, B, C)` or `product(transposed(spA), B, C)` are dispatched into the appropriated SparseBLAS calls, for example `crsmm` (present in [https://software.intel.com/en-us/mkl-developer-reference-fortran-sparse-matrix-storage-formats-for-sparse-blas-routines](MKL BLAS))
 
-
-
+Sparse matrices are restricted to two dimensions and only certain operations are defined (e.g. only the first argument of `product` can be sparse). 
+Subviews (partial sparse matrices) are very restricted at moment.
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl={\phi_i}
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\Psi=\sum_kw_k\left|W_k\right> 
