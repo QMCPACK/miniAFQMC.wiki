@@ -220,6 +220,24 @@ where the half-transformed Cholesky matrix SpvnT is defined below:
 
 ![f18].
 
+Here is the same pseudo-code presented above for the propagation algorithm using the data structures defined above.
+```
+# loop over time steps
+for tstep = 1:Nstep
+  1. vbias(m,n) = SpvnT(m,:)*Gc(:,n)
+  2. for each walker: n  
+    2a. T(i,j) = P1(i,k)*W(n,k,j) 
+    2b. x(m): random number from Gaussian distribution
+    2c. Apply H-S propagator (term with vHS)
+    2d. W(n,i,j) = P1(i,k)*T(k,j)
+  3. for each walker: n
+    3a. Calculate and store <At|W[n]>. 
+  4. Update walker weights
+  (optional) 5. Measure quantities
+  (optional) 6. Orthogonalize walker's Slater matrix
+  (optional) 7. Reconfigure walker population and redistribute walkers among processors.
+```
+
 ## miniAFQMC versions
 
 ```
