@@ -220,26 +220,8 @@ where the half-transformed Cholesky matrix SpvnT is defined below:
 
 ![f18].
 
-Here is the same pseudo-code presented above for the propagation algorithm using the data structures defined above.
-```
-# loop over time steps
-for tstep = 1:Nstep
-  1. vbias(m,n) = SpvnT(m,:)*Gc(:,n)
-  2. for each walker: n  
-    2a. T(i,j) = P1(i,k)*W(n,k,j) 
-    2b. x(m): random number from Gaussian distribution
-    2c. Apply H-S propagator (term with vHS)
-    2d. W(n,i,j) = P1(i,k)*T(k,j)
-  3. for each walker: n
-    3a. Calculate and store <At|W[n]>. 
-  4. Update walker weights
-  (optional) 5. Measure quantities
-  (optional) 6. Orthogonalize walker's Slater matrix
-  (optional) 7. Reconfigure walker population and redistribute walkers among processors.
-```
-
 ## miniAFQMC versions
-
+The miniAFQMC repository contains several implementations of the algorithm. The goal is to use the miniapp to explore different programming models in the search for an performance portable, scalable and optimal implementation. Each implementation will be store in a different git branch. The master branch contains a base implementation based on boost multi_array. This implementation is serial and does not support explicit parallelization (parallelization only through threaded versions of blas). It is meant to be a reference implementation that defines the expected functionality and gives a baseline serial performance. The current branches in the repository are listed below.
 ```
 master      # Base implementation. Serial execution with no explicit threading support.
 mpi3_shm    # Distributed implementation based on MPI for internode communication and MPI3-Shared Memory for intranode communication. Operations local to a node are distributed among various core groups using an mpi-only framework based on shared-memory.
@@ -313,7 +295,8 @@ Subviews (partial sparse matrices) are very restricted at moment.
 [f13]: http://chart.apis.google.com/chart?cht=tx&chl=E_L(n)=\frac{\left<At|H|W[n]\right>}{\left<At|W[n]\right>}=\sum_{i,j}\left<i|j\right>G(ij,n)%2B\frac{1}{2}\sum_{i,j,k,l}(\left<ij|kl\right>-\left<ij|lk\right>)G(ik,n)G(jl,n)
 [f14]: http://chart.apis.google.com/chart?cht=tx&chl=\sum_{i,j,k,l}(\left<ij|kl\right>-\left<ij|lk\right>)G(ik,n)G(jl,n)=\sum_{ak,bl}Gc(ak,n)Vakbl(ak,bl)Gc(bl,n)
 [f15]: http://chart.apis.google.com/chart?cht=tx&chl=Vakbl(ak,bl)=\sum_{i,j}At^*(i,a)At^*(j,b)(\left<ij|kl\right>-\left<ij|lk\right>)
-[f]: http://chart.apis.google.com/chart?cht=tx&chl=vbias(m,n)
-
+[f16]: http://chart.apis.google.com/chart?cht=tx&chl=vbias(m,n)=\frac{\left<At|v^{HS}[m]|W[n]\right>}{\left<At|W[n]\right>}=\sum_{ik}Spvn(ik,m)G(ik,n)
+[f17]: http://chart.apis.google.com/chart?cht=tx&chl=vbias(m,n)=\frac{\left<At|v^{HS}[m]|W[n]\right>}{\left<At|W[n]\right>}=\sum_{ak}SpvnT(m,ak)Gc(ak,n)
+[f18]: http://chart.apis.google.com/chart?cht=tx&chl=SpvnT(m,ak)=\sum_{i}At^*(i,a)Spvn(ik,m)
 
 
