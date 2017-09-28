@@ -147,14 +147,26 @@ for tstep = 1:Nstep
   1. Calculate bias potential for all walkers 
   2. for each walker: wi  
     2a. Apply (half step) 1 body propagator 
-    2b. Sample random fields 
+    2b. Sample random fields from Gaussian distribution 
     2c. Apply H-S propagator (term with vHS)
     2d. Apply (half step) 1 body propagator
   3. Update walker overlaps (and possibly local energies)
   4. Update walker weights
   (optional) 5. Measure quantities
-  (optional) 6. Orthogonalize Walker Slater matrix
+  (optional) 6. Orthogonalize walker's Slater matrix
   (optional) 7. Reconfigure walker population and redistribute walkers among processors.
+```
+## Implementation Details
+Here we provide a brief description of the implementation of the algorithm in miniAFQMC. 
+We use pseudo-code to describe the mathematical operations when possible, actual implementations (e.g. memory layout, parallelization strategy, etc) depends on the version of the miniapp. The main data structures in the code are described below.
+```
+* N: number of electrons with spin up or down. The total number of electrons is 2*N.
+* M: number of single particle states. (M > N).
+* W(n,s,i,a): Array of Slater matrices of all walkers in a node. 
+- n={0:Nw}: walker index
+- s={0:1}: spin index
+- i={0:M}: basis index
+- a={0:N}: orbital index 
 ```
 ## miniAFQMC versions
 
