@@ -261,13 +261,14 @@ Dense arrays and submatrices in particular need are represented as standard C-or
 Elements and submatrix views easily accessible while layout information can be extracted when needed.
 
 At the moment, Boost.MultiArray is used in a non-intrusive mode, by simply representing arrays in memory that is preallocated in a controlled way.
-All dense arrays in contiguous are represented by `boost::(const_)multi_array_ref` are subviews types are generated via the overloads of `::operator[]`.
-The high level code utilizes the indexing interface and leaves the details of memory layout and striding to the library.
+All dense arrays in contiguous are represented by `boost::(const_)multi_array_ref` and subviews types are generated via the overloads of `::operator[]`.
+The high level code utilizes the indexing interface and leaves the details of memory layout and striding to the underlying numerical library.
 It is only at the lowest level that the `::strides()` and `::data()` interface (which exposes the memory layout) is used in the BLAS and Lapack low level calls.
 The library is utilized across dimensions in a uniform way.
 
 More importantly the library helps define the *concept* of `MultiArray` that is utilized to pass any object that represents a (dense) arrays that is either contiguous in memory or refers to regular layouts inside a contiguous block of memory.
 This concept-based interface helps to abstract away all the code as actual types are forwarded and dispatched to the low level calls.
+Most functions involving arrays are templated and 
 C++ perfect-forwarding is heavy utilized for output array arguements.
 Dimensionality mismatchs are catched at compile time.
 This allows for a natural syntax that will work on arrays or subarrays.
