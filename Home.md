@@ -172,35 +172,54 @@ We use pseudo-code to describe the mathematical operations when possible, actual
   - i={0:M}: basis index
   - a={0:N}: orbital index
 * P1(i,j): 1-body propagator (pre-calculated and read from input file) 
-* Spvn(ik,m): Matrix containing the factorization of the 2-electron integrals. Denoted here as the Cholesky matrix. Notice the combined index ik which represents a linearization of the 2-D index (i,k). ik=i*M+k. 
+* Spvn(ik,m): Matrix containing the factorization of the 2-electron integrals. Denoted here as the Cholesky matrix. Notice the combined index ik which represents a linearization of the 2-D index (i,k). ik=i*M+k. **Stored as a sparse matrix**.
   - ik={0:M*M}: index of basis pairs
   - m={0:nChol}: index of Cholesky vectors.
-* Vakbl(ik,bl): Half-rotated 2-electron integrals. See the definition below.
+* Vakbl(ik,bl): Half-rotated 2-electron integrals. See the definition below. **Stored as a sparse matrix**.
   - ik/bl={0:M*M}: index of basis pairs
+* vbias(m,n): bias potential used in force bias algorithm.
+  - m={0:nChol}: index of Cholesky vectors.
+  - n={0:Nw}: walker index.
 ```
 Using the structures defined above, here is a list of important quantities along with their definition. There is an implicit spin dependence in all expressions below, which we suppress for clarity.
-1. Green's function of a walker: Central quantity needed to evaluate expectation values of a walker. Notice that for efficiency purposes, we store all the walker's Green functions as a matrix, where the rows store the linearized index, ij=i*M+j, and the columns store the walker index.
+**1. Green's function of a walker**: Central quantity needed to evaluate expectation values of a walker. Notice that for efficiency purposes, we store all the walker's Green functions as a matrix, where the rows store the linearized index, ij=i*M+j, and the columns store the walker index.
 
 ![f10]
 
-2. compact Green's function: Alternative expression for a walker's Green function used in actual evaulation of certain quantities. Same structure as the full Green function, but with reduced dimensions.
+**2. compact Green's function**: Alternative expression for a walker's Green function used in actual evaulation of certain quantities. Same structure as the full Green function, but with reduced dimensions.
 
 ![f11]
 
-3. Overlap of a walker and the trial Slater determinants.
+**3. Overlap of a walker and the trial Slater determinants.**
 
 ![f12]
 
-4. Local energy of a walker. 
+**4. Local energy of a walker.** 
 
 ![f13]
 
-The cost to evaluate the second term in this expression scales as O[M^4]. Is is possible to reduce the cost to order O[N^2M^2] by defining the half-rotated 2-electron integral matrix, Vakbl, and using the following expression.
+The cost to evaluate the second term in this expression scales as O[M^4]. It is possible to reduce the cost to order O[N^2M^2] by defining the half-rotated 2-electron integral matrix, Vakbl, and using the following expression.
 
-![f14]
+![f14],
+
+where Vakbl is defined as:
+
+![f15].
 
 The expression above is the one used to evaluate the local energy in the code. By storing all the walker's Green functions as a matrix, it is possible to evaluate the above expression using a matrix-matrix multiplication followed by a vector dot product. Since the Vabkl matrix is highly sparse (typically only 1%-5% of terms are non-zero) and its size can be very large (M^4), we always use a sparse representation of this matrix and associated sparse matrix-dense matrix operations. 
   
+**5. vias potential**: Central quantity in the force-bias step of the algorithm. Essential for good sampling efficiency. 
+
+![f16].
+
+Similar to the case of the local energy, the Cholesky matrix, Spvn, is stored as a sparse matrix and appropriate sparse linear algebra operations are used. Even though this expression is not efficient, in miniAFQMC it is possible to use the expression defined above directly using the command line option "-t no". The default expression, which is more efficient and requires less operations (at the expense of additional memory) is:
+
+![f17],
+
+where the half-transformed Cholesky matrix SpvnT is defined below:
+
+![f18].
+
 ## miniAFQMC versions
 
 ```
@@ -275,10 +294,7 @@ Subviews (partial sparse matrices) are very restricted at moment.
 [f13]: http://chart.apis.google.com/chart?cht=tx&chl=E_L(n)=\frac{\left<At|H|W[n]\right>}{\left<At|W[n]\right>}=\sum_{i,j}\left<i|j\right>G(ij,n)%2B\frac{1}{2}\sum_{i,j,k,l}(\left<ij|kl\right>-\left<ij|lk\right>)G(ik,n)G(jl,n)
 [f14]: http://chart.apis.google.com/chart?cht=tx&chl=\sum_{i,j,k,l}(\left<ij|kl\right>-\left<ij|lk\right>)G(ik,n)G(jl,n)=\sum_{ak,bl}Gc(ak,n)Vakbl(ak,bl)Gc(bl,n)
 [f15]: http://chart.apis.google.com/chart?cht=tx&chl=Vakbl(ak,bl)=\sum_{i,j}At^*(i,a)At^*(j,b)(\left<ij|kl\right>-\left<ij|lk\right>)
-[f]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=\sum_{ij}h_1(ij)G(ij)%2B\sum_{ik,jl}G(ik)M(ik,jl)G(jl)
-[f]: http://chart.apis.google.com/chart?cht=tx&chl=M(ik,jl)=<ij|kl>-<ij|lk>
-[f]: http://chart.apis.google.com/chart?cht=tx&chl=E_L=G_c\tilde{M}G_c
-[f]: http://chart.apis.google.com/chart?cht=tx&chl=Gc(i,j)=(W^TA_{trial}^*)^{-1}W^T
+[f]: http://chart.apis.google.com/chart?cht=tx&chl=vbias(m,n)
 
 
 
