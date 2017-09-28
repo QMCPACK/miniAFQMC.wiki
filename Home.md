@@ -163,10 +163,20 @@ We use pseudo-code to describe the mathematical operations when possible, actual
 * N: number of electrons with spin up or down. The total number of electrons is 2*N.
 * M: number of single particle states. (M > N).
 * W(n,s,i,a): Array of Slater matrices of all walkers in a node. 
-- n={0:Nw}: walker index
-- s={0:1}: spin index
-- i={0:M}: basis index
-- a={0:N}: orbital index 
+  - n={0:Nw}: walker index
+  - s={0:1}: spin index
+  - i={0:M}: basis index
+  - a={0:N}: orbital index
+* At(s,i,a): Slater matrix of the trial wave-function
+  - s={0:1}: spin index
+  - i={0:M}: basis index
+  - a={0:N}: orbital index
+* P1(i,j): 1-body propagator (pre-calculated and read from input file) 
+* Spvn(ik,m): Matrix containing the factorization of the 2-electron integrals. Denoted here as the Cholesky matrix. Notice the combined index ik which represents a linearization of the 2-D index (i,k). ik=i*M+k. 
+  - ik={0:M*M}: index of basis pairs
+  - m={0:nChol}: index of Cholesky vectors.
+* Vakbl(ik,bl): Half-rotated 2-electron integrals. See the definition below.
+  - ik/bl={0:M*M}: index of basis pairs
 ```
 ## miniAFQMC versions
 
