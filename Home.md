@@ -296,7 +296,7 @@ Subviews (partial sparse matrices) are very restricted at moment.
 [f14]: http://chart.apis.google.com/chart?cht=tx&chl=\sum_{i,j,k,l}(\left<ij|kl\right>-\left<ij|lk\right>)G(ik,n)G(jl,n)=\sum_{ak,bl}Gc(ak,n)Vakbl(ak,bl)Gc(bl,n)
 [f15]: http://chart.apis.google.com/chart?cht=tx&chl=Vakbl(ak,bl)=\sum_{i,j}At^*(i,a)At^*(j,b)(\left<ij|kl\right>-\left<ij|lk\right>)
 [f16]: http://chart.apis.google.com/chart?cht=tx&chl=vbias(m,n)=\frac{\left<At|v^{HS}[m]|W[n]\right>}{\left<At|W[n]\right>}=\sum_{ik}Spvn(ik,m)G(ik,n)
-[f17]: http://chart.apis.google.com/chart?cht=tx&chl=vbias(m,n)=\frac{\left<At|v^{HS}[m]|W[n]\right>}{\left<At|W[n]\right>}=\sum_{ak}SpvnT(m,ak)Gc(ak,n)
+[f17]: http://chart.apis.google.com/chart?cht=tx&chl=vbias(m,n)=\sum_{ak}SpvnT(m,ak)Gc(ak,n)
 [f18]: http://chart.apis.google.com/chart?cht=tx&chl=SpvnT(m,ak)=\sum_{i}At^*(i,a)Spvn(ik,m)
 
 
