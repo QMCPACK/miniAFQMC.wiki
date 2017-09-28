@@ -182,6 +182,7 @@ We use pseudo-code to describe the mathematical operations when possible, actual
   - n={0:Nw}: walker index.
 ```
 Using the structures defined above, here is a list of important quantities along with their definition. There is an implicit spin dependence in all expressions below, which we suppress for clarity.
+
 **1. Green's function of a walker**: Central quantity needed to evaluate expectation values of a walker. Notice that for efficiency purposes, we store all the walker's Green functions as a matrix, where the rows store the linearized index, ij=i*M+j, and the columns store the walker index.
 
 ![f10]
