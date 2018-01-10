@@ -1,6 +1,12 @@
 # Welcome to the miniAFQMC wiki!
 
+
+# Introduction
+This miniapp contains a simplified but computationally accurate implementation of the auxiliary field quantum Monte Carlo (AFQMC) algorithms implemented in the full production [QMCPACK](https://github.com/QMCPACK/qmcpack) application. The miniapp is designed to enable tests of different programming methodologies, optimizations and algorithms.
+
+
 ## How-To Guides
+
 ### Prerequisites
 * CMake
 * C/C++ compilers with C++11 support
