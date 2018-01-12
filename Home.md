@@ -10,7 +10,7 @@ This miniapp contains a simplified but computationally accurate implementation o
 ### Prerequisites
 * CMake
 * C/C++ compilers with C++11 support
-* BLAS/LAPACK, numerical library, use platform-optimied for optimal performance.
+* BLAS/LAPACK, numerical library, use platform-optimized for optimal performance.
 * Boost (http://www.boost.org/), header-only library
 * HDF5 (https://support.hdfgroup.org/HDF5/)
 ### Build miniAFQMC
@@ -22,8 +22,8 @@ make
 CMake provides a
  number of optional variables that can be set to control the build and
  configure steps.  When passed to CMake, these variables will take
- precident over the enviornmental and default variables.  To set them
- add -D FLAG=VALUE to the configure line between the cmake command and
+ precedent over the environmental and default variables.  To set them
+ add -D FLAG=VALUE to the configure line between the CMake command and
  the path to the source directory.
 
  * General build options
@@ -52,7 +52,7 @@ The main executable is created in ./bin folder.
 ```
 miniafqmc              # runs a fake AFQMC and report the time spent in each component.
 ```
-The miniafqmc executable requires a hdf5 input file and accepts various command line options. The input file, whose default name is afqmc.h5, contains various data structures associated with the calculation including trial wave-functions, hamiltonian matrix elements, problem dimensions (# electrons, # orbitals, ...), etc. Due to the complicated process required to generate this input, it is not possible to execute the miniapp without this file. Several sample files are supplied with the miniapp in the _examples_ directory. For additional examples covering different parameter space, contact the QMCPACK developers. Command line options are available to control several parameters in the calculation, e.g. # walkers, # steps, etc, all with reasonable default values. If more controls is needed, query by -h to print out available options.
+The miniafqmc executable requires a hdf5 input file and accepts various command line options. The input file, whose default name is afqmc.h5, contains various data structures associated with the calculation including trial wave-functions, Hamiltonian matrix elements, problem dimensions (# electrons, # orbitals, ...), etc. Due to the complicated process required to generate this input, it is not possible to execute the miniapp without this file. Several sample files are supplied with the miniapp in the _examples_ directory. For additional examples covering different parameter space, contact the QMCPACK developers. Command line options are available to control several parameters in the calculation, e.g. # walkers, # steps, etc, all with reasonable default values. If more controls is needed, query by -h to print out available options.
 ### Output
 This is an example of the output produced by miniafqmc executed on _example/N32_M64/afqmc.h5_ with default options. The miniapp reports i) basic calculation parameters, ii) the average energy at each step, 3) timing information for the main sections of the calculation. 
 ```
@@ -274,7 +274,7 @@ The `MultiArray` framework allows for general dimensionality and all sorts of (r
 However, linear algebra operations are restricted to C-ordering, which the only ordering utilized in base code so far.
 When ordering is incompatible with the BLAS/Lapack call an assert (active in debug mode) is raised (no heroic attempts to rearrange data is attempted).
 
-Another current limitation is that once the memory layout is choosen (C-ordering at the momemt for contigous arrays) the order of loops accessing elements has to be consistent to maintain performance. 
+Another current limitation is that once the memory layout is chosen (C-ordering at the moment for contiguous arrays) the order of loops accessing elements has to be consistent to maintain performance. 
 The Kokkos version will abstract away these loops. 
 Since Kokkos is in some way a generalization of Boost.MultiArray we expect the transition from MultiArray to be smooth while in the meantime benefiting from the syntax and performance that MultiArray allows.
 
